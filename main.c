@@ -17,10 +17,20 @@ void	init_pipex(t_pipex *pipex, char **argv)
 {
 	pipex->infile = open(argv[1], O_RDONLY);
 	if (pipex->infile < 0)
-		print_error(ERR_INFILE, argv[1]);
+	{
+		if (access(argv[1], F_OK) == 0)
+			print_error("Permission denied", argv[1]);
+		else
+			print_error("No such file or directory", argv[1]);
+	}
 	pipex->outfile = open(argv[4], O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	if (pipex->outfile < 0)
-		print_error(ERR_OUTFILE, argv[4]);
+	{
+		if (access(argv[4], F_OK) == 0)
+			print_error("Permission denied", argv[4]);
+		else
+			print_error("No such file or directory", argv[4]);
+	}
 	if (pipe(pipex->pipefd) < 0)
 		handle_error(ERR_PIPE, NULL, 1);
 }

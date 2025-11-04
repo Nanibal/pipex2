@@ -41,7 +41,6 @@ typedef struct s_pipex
 void	execute_cmd(char *cmd, char **envp);
 char	*find_cmd_path(char *cmd, char **envp);
 void	print_error(char *msg, char *detail);
-void	print_error_bash(char *msg, char *detail);
 void	free_array(char **arr);
 void	handle_error(char *msg, char *detail, int exit_code);
 void	cleanup(t_pipex *pipex);

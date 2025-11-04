@@ -27,13 +27,13 @@ void	free_array(char **arr)
 //specify the out code
 void	handle_error(char *msg, char *detail, int exit_code)
 {
-	write(2, "pipex: ", 7);
-	write(2, msg, ft_strlen(msg));
+	write(2, "bash: ", 6);
 	if (detail)
 	{
-		write(2, ": ", 2);
 		write(2, detail, ft_strlen(detail));
+		write(2, ": ", 2);
 	}
+	write(2, msg, ft_strlen(msg));
 	write(2, "\n", 1);
 	exit(exit_code);
 }
@@ -41,13 +41,13 @@ void	handle_error(char *msg, char *detail, int exit_code)
 //Handel error withour ending program
 void	print_error(char *msg, char *detail)
 {
-	write(2, "pipex: ", 7);
-	write(2, msg, ft_strlen(msg));
+	write(2, "bash: ", 6);
 	if (detail)
 	{
-		write(2, ": ", 2);
 		write(2, detail, ft_strlen(detail));
+		write(2, ": ", 2);
 	}
+	write(2, msg, ft_strlen(msg));
 	write(2, "\n", 1);
 }
 

@@ -13,7 +13,7 @@ NAME = pipex
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
-SRC = main.c utils.c clean.c utils2.c
+SRC = main.c utils.c clean.c
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)

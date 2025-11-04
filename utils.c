@@ -20,17 +20,17 @@ void	execute_cmd(char *cmd, char **envp)
 	char	*path;
 
 	if (!cmd || !*cmd || !cmd[0])
-		(print_error_bash(ERR_CMD_BASH, "empty command"), exit(127));
+		(print_error(ERR_CMD, "empty command"), exit(127));
 	args = ft_split(cmd, ' ');
 	if (!args || !args[0])
 	{
 		if (args)
 			free_array(args);
-		(print_error_bash(ERR_CMD_BASH, "empty command"), exit(127));
+		(print_error(ERR_CMD_BASH, "empty command"), exit(127));
 	}
 	path = find_cmd_path(args[0], envp);
 	if (!path)
-		(print_error_bash(ERR_CMD_BASH, args[0]), free_array(args), exit(127));
+		(print_error(ERR_CMD, args[0]), free_array(args), exit(127));
 	if (execve(path, args, envp) < 0)
 	{
 		print_error(ERR_EXECVE, args[0]);
